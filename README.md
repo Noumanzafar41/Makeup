@@ -81,14 +81,18 @@ Public product listing also supports `search`, `category`, `sort`, `featured`, `
 
 ## Deploy to Vercel + MongoDB Atlas
 
+Deploy **one** Vercel project from the repository root. The Angular site and the Express API go live together. Do not create a separate backend project, and do not set Root Directory to `frontend` or `backend`.
+
 1. Create a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster and database user.
-2. Allow network access from anywhere (`0.0.0.0/0`) so Vercel serverless functions can connect.
-3. Push this repository to GitHub.
-4. Import the project in [Vercel](https://vercel.com).
-   - Set **Root Directory** to the repository root. Leave it empty. Do not set it to `frontend`.
-   - Set **Framework Preset** to **Other**.
-   - If a previous deploy failed with `frontend/frontend/package.json`, open **Settings → Build and Deployment → Root Directory**, clear `frontend`, save, and redeploy.
-5. Add environment variables in Vercel:
+2. In Atlas, open **Network Access** and allow `0.0.0.0/0` so Vercel can connect.
+3. Copy the Atlas connection string. It looks like:
+   `mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/lumiere_beauty?retryWrites=true&w=majority`
+4. Push this repository to GitHub.
+5. In [Vercel](https://vercel.com), import `Noumanzafar41/Makeup`.
+   - **Root Directory:** leave empty
+   - **Framework Preset:** Other
+   - If a previous deploy failed with `frontend/frontend/package.json`, clear Root Directory and redeploy
+6. Add these environment variables for Production, Preview, and Development:
 
 ```
 MONGODB_URI=mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/lumiere_beauty?retryWrites=true&w=majority
@@ -97,12 +101,19 @@ JWT_EXPIRES_IN=7d
 ADMIN_EMAIL=your-admin@email.com
 ADMIN_PASSWORD=a-strong-password
 CLIENT_ORIGIN=https://your-project.vercel.app
-NODE_ENV=production
 ```
 
-6. Deploy. Vercel will give you a free `*.vercel.app` subdomain.
+For the live site, `CLIENT_ORIGIN` must be `https://makeup-red-rho.vercel.app`.
 
-On first request, the API seeds sample products and creates the admin account if they do not already exist.
+Do not add `NODE_ENV=production` in Vercel. That setting makes `npm install` skip the Angular CLI, and the build fails with `ng: command not found`.
+
+7. Push the latest `api/`, `package.json`, `package-lock.json`, and `vercel.json` files, then redeploy. Nested API paths such as `/api/products/category/liquid-foundations` are rewritten to the Express function.
+8. Check:
+   - `https://your-project.vercel.app/api/health` should return `{"status":"ok","service":"lumiere-beauty-api"}`
+   - `https://your-project.vercel.app/api/products` should return the seeded products
+   - `https://your-project.vercel.app/api/products/category/liquid-foundations` should return category products
+
+On the first product request, the API seeds sample products and creates the admin account if they do not already exist.
 
 Never put `MONGODB_URI`, `JWT_SECRET`, or `ADMIN_PASSWORD` in frontend code.
 

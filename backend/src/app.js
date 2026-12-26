@@ -24,6 +24,10 @@ app.use(
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'tiny' : 'dev'));
 
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', service: 'lumiere-beauty-api' });
+});
+
 app.use(async (req, res, next) => {
   try {
     await connectDb();
@@ -35,10 +39,6 @@ app.use(async (req, res, next) => {
   } catch (error) {
     next(error);
   }
-});
-
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'lumiere-beauty-api' });
 });
 
 app.get('/api/categories', (req, res) => {
