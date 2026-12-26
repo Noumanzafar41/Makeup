@@ -1,0 +1,124 @@
+.admin h1 {
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+}
+
+.admin-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.4rem;
+}
+
+.admin-head p:last-child {
+  color: var(--brown-soft);
+}
+
+.panel {
+  background: var(--white);
+  border-radius: 28px;
+  padding: clamp(1rem, 2.4vw, 1.4rem);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.2rem;
+}
+
+.panel h2 {
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.checks,
+.form-actions,
+.row-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.checks input {
+  width: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.product-cell {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.product-cell img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+
+.product-cell span {
+  display: block;
+  color: var(--brown-soft);
+  font-size: 0.85rem;
+}
+
+.row-actions .btn {
+  padding: 0.55rem 0.9rem;
+  min-height: 40px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-head,
+  .grid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .admin-head .btn,
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .panel {
+    border-radius: 22px;
+  }
+}

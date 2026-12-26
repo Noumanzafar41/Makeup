@@ -1,0 +1,47 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="eyebrow">Lumière Beauty</p>
+      <h2>Beauty, curated with intention.</h2>
+      <p class="copy">
+        An affiliate edit of makeup, skincare, and cosmetic essentials chosen to help you feel confident and radiant.
+      </p>
+    </div>
+
+    <div>
+      <h3>Explore</h3>
+      <a routerLink="/shop">All products</a>
+      <a routerLink="/category/liquid-foundations">Liquid Foundations</a>
+      <a routerLink="/category/eyeshadows">Eyeshadows</a>
+      <a routerLink="/category/lipsticks">Lipsticks</a>
+      <a routerLink="/category/face-makeup">Face Makeup</a>
+      <a routerLink="/category/skincare">Skincare</a>
+      <a routerLink="/category/beauty-essentials">Beauty Essentials</a>
+    </div>
+
+    <div>
+      <h3>The House</h3>
+      <a routerLink="/about">About us</a>
+      <a routerLink="/contact">Contact</a>
+      <a routerLink="/admin/login">Admin</a>
+      <p class="note">Purchases are completed on trusted partner retailers. We may earn a commission from qualifying clicks.</p>
+    </div>
+
+    <div>
+      <h3>Stay in the edit</h3>
+      <p class="copy">Receive new beauty discoveries and seasonal rituals.</p>
+      <form (ngSubmit)="subscribe()">
+        <input type="email" name="footerEmail" [(ngModel)]="email" required placeholder="Your email address">
+        <button class="btn btn-gold" type="submit" [disabled]="sending()">
+          {{ sending() ? 'Joining...' : 'Subscribe' }}
+        </button>
+      </form>
+      @if (status()) { <p class="ok">{{ status() }}</p> }
+      @if (error()) { <p class="err">{{ error() }}</p> }
+    </div>
+  </div>
+  <div class="container bottom">
+    <p>© {{ year }} Lumière Beauty. All rights reserved.</p>
+    <p>Affiliate disclosure: product links redirect to external shopping websites.</p>
+  </div>
+</footer>

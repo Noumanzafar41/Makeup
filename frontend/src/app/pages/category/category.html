@@ -1,0 +1,39 @@
+<section class="page-hero">
+  <img [src]="category()?.banner || 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=80'" [alt]="category()?.name || 'Beauty category'">
+  <div class="container">
+    <p class="eyebrow">{{ category()?.tagline || 'Beauty category' }}</p>
+    <h1>{{ category()?.name || 'Category' }}</h1>
+    <p>{{ category()?.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="filters" (ngSubmit)="loadProducts()">
+      <input type="search" name="search" [(ngModel)]="search" placeholder="Filter by name or brand">
+      <select name="sort" [(ngModel)]="sort">
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name</option>
+      </select>
+      <input type="number" name="minPrice" [(ngModel)]="minPrice" min="0" placeholder="Min price">
+      <input type="number" name="maxPrice" [(ngModel)]="maxPrice" min="0" placeholder="Max price">
+      <button class="btn btn-primary" type="submit">Apply filters</button>
+    </form>
+
+    @if (loading()) {
+      <app-loader />
+    } @else if (error()) {
+      <div class="error-state">{{ error() }}</div>
+    } @else if (!products().length) {
+      <div class="empty-state">No products found in this edit.</div>
+    } @else {
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="container">
+    @if (loading()) {
+      <app-loader message="Preparing product details..." />
+    } @else if (error()) {
+      <div class="error-state">
+        <p>{{ error() }}</p>
+        <a class="btn btn-primary" routerLink="/shop">Back to shop</a>
+      </div>
+    } @else if (product(); as item) {
+      <div class="detail">
+        <div class="gallery">
+          <img [src]="item.image" [alt]="item.name">
+        </div>
+        <div class="info">
+          <p class="eyebrow">{{ item.brand }}</p>
+          <h1>{{ item.name }}</h1>
+          <p class="price">{{ item.price | currency }}</p>
+          <p class="category">
+            Category:
+            <a [routerLink]="['/category', item.category]">{{ categoryLabel(item.category) }}</a>
+          </p>
+          <p class="description">{{ item.description }}</p>
+
+          @if (item.highlights?.length) {
+            <div class="highlights">
+              <h2>Product highlights</h2>
+              <ul>
+                @for (highlight of item.highlights; track highlight) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          <a
+            class="btn btn-primary buy"
+            [href]="item.affiliateUrl"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+          >
+            Shop Now
+            <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+          <p class="disclosure">
+            You will be redirected to a trusted retail partner to complete your purchase. Lumière Beauty is an affiliate site and does not process payments.
+          </p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

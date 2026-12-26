@@ -1,0 +1,28 @@
+<article class="card">
+  <a class="media" [routerLink]="['/product', product.id]">
+    <img [src]="product.image" [alt]="product.name" loading="lazy" (error)="onImageError($event)">
+    @if (product.featured) {
+      <span class="badge">Featured</span>
+    }
+  </a>
+  <div class="body">
+    <p class="brand">{{ product.brand }}</p>
+    <h3>
+      <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+    </h3>
+    <p class="meta">{{ categoryLabel(product.category) }}</p>
+    <p class="desc">{{ product.shortDescription || product.description }}</p>
+    <div class="row">
+      <strong>{{ product.price | currency }}</strong>
+    </div>
+    <div class="actions">
+      <a class="btn btn-outline" [routerLink]="['/product', product.id]">View Details</a>
+      <a
+        class="btn btn-primary"
+        [href]="product.affiliateUrl"
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+      >Shop Now</a>
+    </div>
+  </div>
+</article>

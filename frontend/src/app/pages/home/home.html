@@ -1,0 +1,179 @@
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=2000&q=80" alt="Woman applying luxury makeup">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <p class="eyebrow">The Lumière Edit</p>
+    <h1>Your Beauty, Your Signature.</h1>
+    <p class="subtitle">Discover the beauty essentials that make you feel confident, radiant, and beautiful.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" routerLink="/shop">Explore Beauty</a>
+      <a class="btn btn-ghost" routerLink="/category/liquid-foundations">Shop Foundations</a>
+    </div>
+  </div>
+</section>
+
+@if (loading()) {
+  <app-loader />
+} @else if (error()) {
+  <div class="container section">
+    <div class="error-state">{{ error() }}</div>
+  </div>
+} @else {
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Curated for you</p>
+          <h2 class="section-title">Featured products</h2>
+        </div>
+        <a routerLink="/shop" class="text-link">View the full edit</a>
+      </div>
+      <div class="product-grid">
+        @for (product of featured(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section categories-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shop by category</p>
+          <h2 class="section-title">Find your ritual</h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        @for (category of categories(); track category.slug) {
+          <a class="category-card" [routerLink]="['/category', category.slug]">
+            <img [src]="category.banner" [alt]="category.name">
+            <div>
+              <p>{{ category.tagline }}</p>
+              <h3>{{ category.name }}</h3>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Now trending</p>
+          <h2 class="section-title">Trending beauty products</h2>
+        </div>
+        <a routerLink="/shop" class="text-link">Browse all</a>
+      </div>
+      <div class="product-grid">
+        @for (product of trending(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Most loved</p>
+          <h2 class="section-title">Bestselling makeup products</h2>
+        </div>
+      </div>
+      <div class="product-grid">
+        @for (product of bestsellers(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Complexion</p>
+          <h2 class="section-title">Featured liquid foundations</h2>
+        </div>
+        <a routerLink="/category/liquid-foundations" class="text-link">Shop foundations</a>
+      </div>
+      <div class="product-grid">
+        @for (product of foundations(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Color</p>
+          <h2 class="section-title">Popular lipsticks</h2>
+        </div>
+        <a routerLink="/category/lipsticks" class="text-link">Shop lipsticks</a>
+      </div>
+      <div class="product-grid">
+        @for (product of lipsticks(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Eyes</p>
+          <h2 class="section-title">Eyeshadow collection</h2>
+        </div>
+        <a routerLink="/category/eyeshadows" class="text-link">Shop eyeshadows</a>
+      </div>
+      <div class="product-grid">
+        @for (product of eyeshadows(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<section class="inspiration">
+  <div class="container inspiration-grid">
+    <div class="inspiration-copy">
+      <p class="eyebrow">Beauty inspiration</p>
+      <h2>Soft glam, quiet luxury, everyday radiance.</h2>
+      <p>
+        From a seamless liquid foundation to a lipstick that feels like a signature, Lumière is a destination for women who want beauty to feel elegant, personal, and empowering.
+      </p>
+      <a class="btn btn-primary" routerLink="/about">Read our story</a>
+    </div>
+    <div class="inspiration-photos">
+      <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="Eyeshadow palette and brushes">
+      <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=80" alt="Luxury lipstick still life">
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container newsletter-card">
+    <div>
+      <p class="eyebrow">The list</p>
+      <h2>Beauty notes, delivered with care.</h2>
+      <p>Join the Lumière letter for new discoveries, seasonal rituals, and refined product edits.</p>
+    </div>
+    <form (ngSubmit)="subscribe()">
+      <input type="email" name="homeEmail" [(ngModel)]="email" required placeholder="Enter your email">
+      <button class="btn btn-primary" type="submit" [disabled]="sending()">
+        {{ sending() ? 'Subscribing...' : 'Subscribe' }}
+      </button>
+    </form>
+    @if (newsletterStatus()) { <p class="status">{{ newsletterStatus() }}</p> }
+    @if (newsletterError()) { <p class="status error">{{ newsletterError() }}</p> }
+  </div>
+</section>

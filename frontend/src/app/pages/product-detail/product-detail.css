@@ -1,0 +1,117 @@
+.detail {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.4rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.gallery {
+  background: var(--white);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.gallery img {
+  width: 100%;
+  min-height: 560px;
+  max-height: 720px;
+  object-fit: cover;
+}
+
+.info h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin: 0.3rem 0 0.8rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.category,
+.description,
+.disclosure {
+  color: var(--brown-soft);
+}
+
+.category a {
+  color: var(--brown);
+  border-bottom: 1px solid var(--gold);
+}
+
+.description {
+  margin: 1.1rem 0 1.4rem;
+}
+
+.highlights {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.4rem;
+}
+
+.highlights h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.highlights ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--brown-soft);
+}
+
+.buy {
+  min-width: 220px;
+}
+
+.disclosure {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1200px) {
+  .gallery img {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .gallery img {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 860px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    border-radius: 22px;
+  }
+
+  .gallery img {
+    min-height: 320px;
+    max-height: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .buy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gallery img {
+    min-height: 280px;
+    max-height: 380px;
+  }
+
+  .highlights {
+    padding: 1rem;
+  }
+}

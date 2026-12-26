@@ -1,0 +1,85 @@
+.footer {
+  background: var(--brown);
+  color: #f7efe9;
+  padding: 4.5rem 0 1.5rem;
+  margin-top: 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 2rem;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  margin-bottom: 0.8rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.9rem;
+}
+
+.copy,
+.note,
+.bottom,
+a {
+  color: rgba(247, 239, 233, 0.78);
+}
+
+.footer a,
+.footer p {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.footer a:hover {
+  color: var(--gold);
+}
+
+form {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.ok { color: #e7d3a4; }
+.err { color: #f3b8c4; }
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1100px) {
+  .footer {
+    padding-top: 3.4rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.6rem 1.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid,
+  .bottom {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .bottom {
+    gap: 0.6rem;
+  }
+
+  form .btn {
+    width: 100%;
+  }
+}

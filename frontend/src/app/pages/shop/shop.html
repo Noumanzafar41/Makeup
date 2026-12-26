@@ -1,0 +1,46 @@
+<section class="page-hero">
+  <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1800&q=80" alt="Luxury beauty products arranged on a vanity">
+  <div class="container">
+    <p class="eyebrow">The collection</p>
+    <h1>Shop the beauty edit</h1>
+    <p>Browse foundations, color, skincare, and essentials, then shop through trusted retail partners.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="filters" (ngSubmit)="applyFilters(); load()">
+      <input type="search" name="search" [(ngModel)]="search" placeholder="Search products or brands">
+      <select name="category" [(ngModel)]="category">
+        <option value="">All categories</option>
+        @for (item of categories; track item[0]) {
+          <option [value]="item[0]">{{ item[1] }}</option>
+        }
+      </select>
+      <select name="sort" [(ngModel)]="sort">
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name</option>
+      </select>
+      <input type="number" name="minPrice" [(ngModel)]="minPrice" min="0" placeholder="Min price">
+      <input type="number" name="maxPrice" [(ngModel)]="maxPrice" min="0" placeholder="Max price">
+      <button class="btn btn-primary" type="submit">Apply</button>
+    </form>
+
+    @if (loading()) {
+      <app-loader message="Loading the collection..." />
+    } @else if (error()) {
+      <div class="error-state">{{ error() }}</div>
+    } @else if (!products().length) {
+      <div class="empty-state">No products match your search. Try another filter.</div>
+    } @else {
+      <p class="count">{{ products().length }} {{ products().length === 1 ? 'product' : 'products' }}</p>
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    }
+  </div>
+</section>

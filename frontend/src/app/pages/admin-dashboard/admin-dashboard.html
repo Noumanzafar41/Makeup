@@ -1,0 +1,92 @@
+<section class="section admin">
+  <div class="container">
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Atelier dashboard</p>
+        <h1>Manage products</h1>
+        <p>Welcome, {{ auth.admin()?.name }}. Add, edit, or retire items in the Lumière edit.</p>
+      </div>
+      <button class="btn btn-outline" type="button" (click)="auth.logout()">Log out</button>
+    </div>
+
+    @if (error()) { <p class="alert alert-error">{{ error() }}</p> }
+    @if (success()) { <p class="alert">{{ success() }}</p> }
+
+    <form class="panel" [formGroup]="form" (ngSubmit)="save()">
+      <h2>{{ editingId() ? 'Edit product' : 'Add a new product' }}</h2>
+      <div class="grid">
+        <label>Product name <input formControlName="name"></label>
+        <label>Brand <input formControlName="brand"></label>
+        <label>Category
+          <select formControlName="category">
+            @for (item of categories; track item[0]) {
+              <option [value]="item[0]">{{ item[1] }}</option>
+            }
+          </select>
+        </label>
+        <label>Price <input type="number" min="0" step="0.01" formControlName="price"></label>
+        <label class="full">Short description <input formControlName="shortDescription"></label>
+        <label class="full">Description <textarea rows="4" formControlName="description"></textarea></label>
+        <label class="full">Highlights (one per line) <textarea rows="4" formControlName="highlightsText"></textarea></label>
+        <label class="full">Image URL <input formControlName="image" placeholder="https://"></label>
+        <label class="full">Affiliate purchase URL <input formControlName="affiliateUrl" placeholder="https://"></label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" formControlName="featured"> Featured</label>
+        <label><input type="checkbox" formControlName="trending"> Trending</label>
+        <label><input type="checkbox" formControlName="bestseller"> Bestseller</label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : editingId() ? 'Update product' : 'Add product' }}
+        </button>
+        @if (editingId()) {
+          <button class="btn btn-outline" type="button" (click)="resetForm()">Cancel edit</button>
+        }
+      </div>
+    </form>
+
+    <div class="panel">
+      <h2>Product listings</h2>
+      @if (loading()) {
+        <app-loader message="Loading listings..." />
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Featured</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (product of products(); track product.id) {
+                <tr>
+                  <td>
+                    <div class="product-cell">
+                      <img [src]="product.image" [alt]="product.name">
+                      <div>
+                        <strong>{{ product.name }}</strong>
+                        <span>{{ product.brand }}</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ categoryLabel(product.category) }}</td>
+                  <td>{{ product.price | currency }}</td>
+                  <td>{{ product.featured ? 'Yes' : 'No' }}</td>
+                  <td class="row-actions">
+                    <button class="btn btn-outline" type="button" (click)="edit(product)">Edit</button>
+                    <button class="btn btn-rose" type="button" (click)="remove(product)">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</section>

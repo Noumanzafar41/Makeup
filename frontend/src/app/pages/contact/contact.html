@@ -1,0 +1,41 @@
+<section class="page-hero">
+  <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1800&q=80" alt="Elegant makeup still life">
+  <div class="container">
+    <p class="eyebrow">We would love to hear from you</p>
+    <h1>Contact Lumière</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+      <h2>Send a message</h2>
+      <label>Name <input formControlName="name" type="text"></label>
+      <label>Email <input formControlName="email" type="email"></label>
+      <label>Subject <input formControlName="subject" type="text"></label>
+      <label>Message <textarea formControlName="message" rows="6"></textarea></label>
+      @if (error()) { <p class="alert alert-error">{{ error() }}</p> }
+      @if (success()) { <p class="alert">{{ success() }}</p> }
+      <button class="btn btn-primary" type="submit" [disabled]="sending()">
+        {{ sending() ? 'Sending...' : 'Send message' }}
+      </button>
+    </form>
+
+    <aside class="card info">
+      <h2>Contact information</h2>
+      <p>For product questions, partnership notes, or editorial inquiries, write to us and we will respond with care.</p>
+      <div>
+        <strong>Email</strong>
+        <p>hello@lumierebeauty.com</p>
+      </div>
+      <div>
+        <strong>Studio hours</strong>
+        <p>Monday to Friday, 9:00 AM – 6:00 PM</p>
+      </div>
+      <div>
+        <strong>Affiliate note</strong>
+        <p>Purchases happen on partner retailer websites. We are happy to help you find the right product edit.</p>
+      </div>
+    </aside>
+  </div>
+</section>
