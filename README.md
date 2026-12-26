@@ -84,7 +84,10 @@ Public product listing also supports `search`, `category`, `sort`, `featured`, `
 1. Create a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster and database user.
 2. Allow network access from anywhere (`0.0.0.0/0`) so Vercel serverless functions can connect.
 3. Push this repository to GitHub.
-4. Import the project in [Vercel](https://vercel.com) and keep the root directory as the repository root.
+4. Import the project in [Vercel](https://vercel.com).
+   - Set **Root Directory** to the repository root. Leave it empty. Do not set it to `frontend`.
+   - Set **Framework Preset** to **Other**.
+   - If a previous deploy failed with `frontend/frontend/package.json`, open **Settings → Build and Deployment → Root Directory**, clear `frontend`, save, and redeploy.
 5. Add environment variables in Vercel:
 
 ```
